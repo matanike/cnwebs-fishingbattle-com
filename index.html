@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>捕鱼大作战 · 专题介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fdf8ed 0%, #fdecd0 40%, #fad6a5 100%);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      line-height: 1.7;
+      color: #3e2e1e;
+    }
+
+    .page-wrap {
+      max-width: 760px;
+      width: 100%;
+    }
+
+    /* hero 横幅区 */
+    .hero {
+      background: linear-gradient(128deg, #ffc28c, #fba66a);
+      border-radius: 32px;
+      padding: 2.8rem 2rem;
+      margin-bottom: 2.4rem;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(160, 90, 30, 0.18);
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #2f1f0f;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 2px 6px rgba(255, 215, 160, 0.5);
+    }
+
+    .hero .sub {
+      font-size: 1.1rem;
+      color: #4d331b;
+      background: rgba(255, 245, 220, 0.55);
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(3px);
+      font-weight: 450;
+    }
+
+    /* 白色卡片 */
+    .card {
+      background: #fffffffa;
+      backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 2rem 2rem 2.2rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 8px 22px rgba(140, 90, 40, 0.08), 0 0 0 1px rgba(255, 215, 170, 0.3);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 30px rgba(140, 90, 40, 0.14);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 550;
+      margin-bottom: 1rem;
+      color: #3a2818;
+      border-left: 6px solid #f9b073;
+      padding-left: 1rem;
+    }
+
+    .card p {
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+      color: #493a28;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0.2rem;
+      margin: 1rem 0 0.6rem;
+    }
+
+    .card li {
+      padding: 0.4rem 0 0.4rem 1.8rem;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%23e68a47"><circle cx="12" cy="12" r="7"/></svg>') left center no-repeat;
+      background-size: 14px;
+      margin-bottom: 0.2rem;
+    }
+
+    .highlight-link {
+      color: #b4601e;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 2px solid #fbd6ac;
+      padding-bottom: 1px;
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .highlight-link:hover {
+      border-bottom-color: #b4601e;
+      background: #feeed9;
+    }
+
+    .btn-like {
+      display: inline-block;
+      background: #f8c896;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #2d1e0f;
+      text-decoration: none;
+      border: 1px solid #f5b77c;
+      box-shadow: 0 4px 10px rgba(190, 130, 60, 0.12);
+      transition: all 0.2s;
+      margin-top: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .btn-like:hover {
+      background: #f5bc84;
+      box-shadow: 0 6px 14px rgba(180, 110, 40, 0.2);
+      border-color: #e9a365;
+      transform: translateY(-1px);
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      border-top: 1px solid #f0d5b8;
+      color: #634c32;
+      font-size: 0.95rem;
+    }
+
+    .footer-note a {
+      color: #8a5d35;
+      text-decoration: none;
+      font-weight: 480;
+      border-bottom: 1px dotted #dbb98a;
+    }
+
+    .footer-note a:hover {
+      border-bottom-style: solid;
+      color: #5d3d22;
+    }
+
+    .faq-item {
+      margin-top: 0.8rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 550;
+      color: #3a2818;
+      margin-bottom: 0.2rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 540px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 2rem 1.2rem;
+      }
+      .card {
+        padding: 1.6rem 1.2rem;
+      }
+      body {
+        padding: 1rem 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- hero 横幅区 -->
+  <div class="hero">
+    <h1>捕鱼大作战</h1>
+    <div class="sub">一篇杂志式的快速导览 · 从水面看见全貌</div>
+  </div>
+
+  <!-- 背景说明卡片 -->
+  <div class="card">
+    <h2>初识这片水域</h2>
+    <p>
+      当一位新访客偶然来到一个以「捕鱼大作战」命名的站点，他首先需要弄明白：<strong>这里究竟提供什么？</strong> 是游戏下载？社群讨论？还是某种渔具评测？这个页面试着用平实的叙述，帮你在几分钟内建立清晰印象。
+    </p>
+    <p>
+      <a href="https://cnwebs-fishingbattle.com" class="highlight-link">捕鱼大作战</a> 是一个围绕捕捞、对战与水域探索主题构建的线上空间。它不只是一个单点工具，更像一本不断更新的专题杂志——从玩法拆解到场景变化，从装备思路到随机事件，信息在这里被整理成可翻阅的条目。
+    </p>
+  </div>
+
+  <!-- 三段自然介绍：节奏变化 -->
+  <div class="card">
+    <h2>一块内容拼图</h2>
+    <p>
+      第一眼看上去，站内内容大致可以分为三层。最外层是<strong>快速了解</strong>的部分：核心玩法是什么、需要准备什么、开局会面对怎样的环境。这部分写得比较克制，没有堆砌术语，你甚至能感觉到叙述者站在岸边指着水面说“大概就是这样”。
+    </p>
+    <p>
+      第二层是<strong>纵深一点的记录</strong>。比如不同场景下鱼群的行为差异，或是某种战术在特定天气下的表现。这些条目不追求全面，但往往带着实测的视角，读起来像是一位老玩家的笔记本。
+    </p>
+    <p>
+      第三层则是<strong>偶尔出现的专题</strong>，有时是一篇关于某次更新带来的生态变化，有时是对某个争议机制的温和讨论。整体语调平稳，不煽动，但你能感到作者对这片水域确实有感情。
+    </p>
+  </div>
+
+  <!-- 特点+场景融合卡片 -->
+  <div class="card">
+    <h2>几个值得留意的细节</h2>
+    <ul>
+      <li><strong>信息密度适当</strong> — 每个条目都控制在三四百字以内，适合间隙阅读。</li>
+      <li><strong>附带实用索引</strong> — 部分内容末尾会列出相关关键词或推荐阅读，方便你顺着线索继续探索。</li>
+      <li><strong>不搞神秘入口</strong> — 所有导航都直白地放在可见位置，没有故弄玄虚的按钮或隐藏层级。</li>
+      <li><strong>保持更新节奏</strong> — 内容会随版本或季节调整，不是一次建好就丢在那里落灰。</li>
+    </ul>
+    <p style="margin-top: 1.2rem;">
+      如果你恰好对这类题材感兴趣，不妨直接去站里逛逛。从首页的目录开始，像翻一本小册子那样就好。
+    </p>
+  </div>
+
+  <!-- FAQ 摘要卡片（轻量，不占主要篇幅） -->
+  <div class="card">
+    <h2>FAQ 摘要 · 三问三答</h2>
+    <div class="faq-item">
+      <strong>这个站适合完全新手吗？</strong>
+      <p>是的。开篇部分有专门为第一次接触的朋友写的介绍，不预设你知道任何背景。</p>
+    </div>
+    <div class="faq-item">
+      <strong>需要注册或下载什么吗？</strong>
+      <p>目前站点以内容浏览为主，大部分阅读无需注册。部分互动功能可能有额外要求，但页面会提前说明。</p>
+    </div>
+    <div class="faq-item">
+      <strong>内容会频繁变化吗？</strong>
+      <p>不会刻意刷新增量。更新主要跟随主题本身的节奏，有时几周出一篇新文章，有时安静一段时间。</p>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示，自然嵌入链接 -->
+  <div class="footer-note">
+    <p style="margin-bottom: 0.3rem;">
+      如果你觉得以上描述对得上你的兴趣，不妨直接前往
+      <a href="https://cnwebs-fishingbattle.com">捕鱼大作战</a>，
+      从首页的导航开始翻阅。那里没有弹出弹入的干扰，只有安静铺开的内容。
+    </p>
+    <p style="margin-top: 1rem; font-size: 0.9rem; color: #7a5f44;">
+      愿你在这片水域找到自己想要的。
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
